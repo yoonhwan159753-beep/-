@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google 이메일 로그인/회원가입</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="auth">
+      <header class="auth__header">
+        <span class="auth__badge">Google</span>
+        <h1>구글 이메일로 로그인 · 회원가입</h1>
+        <p>
+          Google Identity Services를 연결하면 클릭 한 번으로 로그인 또는 회원가입을
+          진행할 수 있습니다.
+        </p>
+      </header>
+
+      <section class="auth__panel">
+        <div class="auth__actions">
+          <button class="google-button" type="button" id="google-login">
+            <span class="google-button__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  fill="#EA4335"
+                  d="M24 9.5c3.53 0 6.68 1.22 9.16 3.23l6.83-6.83C35.86 2.2 30.3 0 24 0 14.64 0 6.46 5.17 2.59 12.67l7.98 6.2C12.44 13.38 17.77 9.5 24 9.5z"
+                />
+                <path
+                  fill="#4285F4"
+                  d="M46.98 24.55c0-1.67-.15-3.27-.43-4.82H24v9.14h12.96c-.56 3-2.25 5.54-4.79 7.25l7.32 5.69C43.6 38.1 46.98 31.83 46.98 24.55z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M10.57 28.87a14.5 14.5 0 0 1-.76-4.37c0-1.53.27-3.02.76-4.37l-7.98-6.2A24 24 0 0 0 0 24.5c0 3.87.93 7.53 2.59 10.8l7.98-6.43z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M24 48c6.3 0 11.86-2.07 15.82-5.62l-7.32-5.69c-2.03 1.36-4.64 2.16-8.5 2.16-6.23 0-11.56-3.88-13.45-9.18l-7.98 6.43C6.46 42.83 14.64 48 24 48z"
+                />
+              </svg>
+            </span>
+            Google로 로그인
+          </button>
+          <button class="google-button google-button--outline" type="button" id="google-signup">
+            Google로 회원가입
+          </button>
+        </div>
+
+        <div class="auth__divider">
+          <span>또는 이메일로 계속</span>
+        </div>
+
+        <form class="auth__form" id="email-form">
+          <label class="field">
+            <span>이메일</span>
+            <input type="email" name="email" placeholder="name@gmail.com" required />
+          </label>
+          <label class="field">
+            <span>비밀번호</span>
+            <input type="password" name="password" placeholder="••••••••" required />
+          </label>
+          <button class="primary" type="submit">이메일로 계속하기</button>
+        </form>
+      </section>
+
+      <section class="auth__info">
+        <h2>연동 방법</h2>
+        <ol>
+          <li>Google Cloud Console에서 OAuth 클라이언트를 생성합니다.</li>
+          <li>클라이언트 ID를 <code>script.js</code>에 입력합니다.</li>
+          <li>서버에서 ID 토큰을 검증해 신규 회원을 생성합니다.</li>
+        </ol>
+        <p class="auth__note">
+          데모에서는 실제 구글 인증 대신 모달로 결과를 보여줍니다.
+        </p>
+      </section>
+    </main>
+
+    <dialog class="toast" id="toast">
+      <p id="toast-message"></p>
+      <button type="button" id="toast-close">확인</button>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
